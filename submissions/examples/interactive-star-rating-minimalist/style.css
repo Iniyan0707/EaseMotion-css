@@ -1,0 +1,179 @@
+:root {
+    --em-bg: #030712;
+    --em-card-bg: rgba(15, 23, 42, 0.94);
+    --em-border: rgba(14, 165, 233, 0.3);
+    --em-text-primary: #f8fafc;
+    --em-text-secondary: #94a3b8;
+    --em-accent: #0ea5e9;
+    --em-star-inactive: #334155;
+    --em-star-active: #38bdf8;
+    --em-speed: 0.25s;
+    --em-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--em-bg);
+    background-image: radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.14), transparent 60%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--em-text-primary);
+    padding: 1rem;
+}
+
+.em-app-container {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    justify-content: center;
+}
+
+.em-rating-card {
+    width: 100%;
+    background: var(--em-card-bg);
+    border: 1px solid var(--em-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 24px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform var(--em-speed) var(--em-ease), border-color var(--em-speed) ease;
+}
+
+.em-rating-card:hover {
+    border-color: rgba(14, 165, 233, 0.5);
+}
+
+.em-card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.em-demo-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.18);
+    border: 1px solid rgba(14, 165, 233, 0.45);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+.em-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--em-accent);
+}
+
+.em-card-title {
+    margin: 0 0 0.5rem 0;
+    font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.em-card-desc {
+    margin: 0 0 1.75rem 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--em-text-secondary);
+}
+
+.em-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Flex row-reverse lets ~ select lower-numbered stars cleanly in pure CSS */
+.em-star-rating {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem 0;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: clamp(0.35rem, 2vw, 0.65rem);
+}
+
+.em-rating-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.em-star-label {
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    line-height: 1;
+    color: var(--em-star-inactive);
+    cursor: pointer;
+    user-select: none;
+    transform: translateZ(0);
+    transition:
+        color var(--em-speed) var(--em-ease),
+        transform var(--em-speed) var(--em-ease),
+        text-shadow var(--em-speed) var(--em-ease);
+}
+
+.em-star-label:hover,
+.em-star-label:hover ~ .em-star-label,
+.em-rating-input:checked ~ .em-star-label {
+    color: var(--em-star-active);
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.em-star-label:hover {
+    transform: scale(1.12);
+}
+
+.em-rating-input:focus-visible + .em-star-label {
+    outline: 2px solid var(--em-text-primary);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.em-rating-hint {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--em-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .em-rating-card,
+    .em-star-label {
+        transition: none !important;
+        transform: none !important;
+        text-shadow: none !important;
+    }
+
+    .em-star-label:hover {
+        transform: none !important;
+    }
+}
