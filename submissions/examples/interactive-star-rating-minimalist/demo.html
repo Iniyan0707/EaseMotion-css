@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Star Rating (Minimalist) - EaseMotion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="em-app-container">
+        <div class="em-rating-card" role="region" aria-label="Minimalist Interactive Star Rating" tabindex="0">
+            <div class="em-card-header">
+                <span class="em-demo-tag">COMPONENT // STAR RATING</span>
+                <span class="em-badge">MINIMALIST</span>
+            </div>
+
+            <h1 class="em-card-title">Rate Your Experience</h1>
+            <p class="em-card-desc">Zero-JS interactive star rating with smooth hover/focus transitions and full reduced-motion support.</p>
+
+            <!-- Zero-JS Radio Group (5 down to 1 for pure CSS sibling/checked selection) -->
+            <fieldset class="em-star-rating" aria-label="Star rating from 1 to 5">
+                <legend class="em-sr-only">Select a star rating</legend>
+
+                <input type="radio" id="em-star-5" name="em-rating" value="5" class="em-rating-input">
+                <label for="em-star-5" class="em-star-label" title="5 stars">★</label>
+
+                <input type="radio" id="em-star-4" name="em-rating" value="4" class="em-rating-input">
+                <label for="em-star-4" class="em-star-label" title="4 stars">★</label>
+
+                <input type="radio" id="em-star-3" name="em-rating" value="3" class="em-rating-input">
+                <label for="em-star-3" class="em-star-label" title="3 stars">★</label>
+
+                <input type="radio" id="em-star-2" name="em-rating" value="2" class="em-rating-input">
+                <label for="em-star-2" class="em-star-label" title="2 stars">★</label>
+
+                <input type="radio" id="em-star-1" name="em-rating" value="1" class="em-rating-input">
+                <label for="em-star-1" class="em-star-label" title="1 star">★</label>
+            </fieldset>
+
+            <p class="em-rating-hint" aria-live="polite">Click or use arrow/tab keys to select a rating</p>
+        </div>
+    </div>
+</body>
+</html>
